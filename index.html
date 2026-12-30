@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltKit — Electrical Tools for Students &amp; Electricians</title>
+<meta name="description" content="Free offline electrical calculators: Ohm's Law, single and three-phase power, motor current, voltage drop, cable size, power factor correction, energy units and star-delta starting.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="bolt" aria-hidden="true">⚡</span> VoltKit</div>
+    <h1>Electrical Tools for Students &amp; Electricians</h1>
+    <p class="tagline">Nine everyday calculators with the formula shown next to every result.
+    Works offline, no sign-up, nothing leaves your device. Built around 230&nbsp;V / 400&nbsp;V
+    systems, useful anywhere.</p>
+    <nav class="pills" aria-label="Calculators">
+      <a href="#ohms">Ohm's Law</a>
+      <a href="#single">Single-Phase</a>
+      <a href="#three">Three-Phase</a>
+      <a href="#motor">Motor Current</a>
+      <a href="#vdrop">Voltage Drop</a>
+      <a href="#cable">Cable Size</a>
+      <a href="#pf">PF Correction</a>
+      <a href="#energy">Energy Units</a>
+      <a href="#stardelta">Star-Delta</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap grid">
+
+  <section class="card" id="ohms">
+    <h2>Ohm's Law</h2>
+    <p class="hint">Enter any <strong>two</strong> values, leave the other two empty.</p>
+    <form data-calc="ohms">
+      <label>Voltage V (volts)<input type="number" step="any" min="0" name="voltage" placeholder="e.g. 230"></label>
+      <label>Current I (amps)<input type="number" step="any" min="0" name="current" placeholder="e.g. 10"></label>
+      <label>Resistance R (ohms Ω)<input type="number" step="any" min="0" name="resistance" placeholder="e.g. 23"></label>
+      <label>Power P (watts)<input type="number" step="any" min="0" name="power" placeholder="e.g. 2300"></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">V = I × R &nbsp;·&nbsp; P = V × I</p>
+  </section>
+
+  <section class="card" id="single">
+    <h2>Single-Phase Power / Current</h2>
+    <p class="hint">Find current from load power (230&nbsp;V typical).</p>
+    <form data-calc="single">
+      <label>Load power (kW)<input type="number" step="any" min="0" name="kw" value="2.3" required></label>
+      <label>Voltage (V)<input type="number" step="any" min="0" name="voltage" value="230" required></label>
+      <label>Power factor (0–1)<input type="number" step="any" min="0" max="1" name="pf" value="0.9" required></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">I = P ÷ (V × pf)</p>
+  </section>
+
+  <section class="card" id="three">
+    <h2>Three-Phase Power / Current</h2>
+    <p class="hint">Find line current from load power (400&nbsp;V line voltage typical).</p>
+    <form data-calc="three">
+      <label>Load power (kW)<input type="number" step="any" min="0" name="kw" value="15" required></label>
+      <label>Line voltage (V)<input type="number" step="any" min="0" name="voltage" value="400" required></label>
+      <label>Power factor (0–1)<input type="number" step="any" min="0" max="1" name="pf" value="0.85" required></label>
+      <label>Efficiency (0–1, motors)<input type="number" step="any" min="0" max="1" name="efficiency" value="1" required></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">I = P ÷ (√3 × V × pf × efficiency)</p>
+  </section>
+
+  <section class="card" id="motor">
+    <h2>Motor Full-Load Current</h2>
+    <p class="hint">Estimate from the nameplate HP or kW. Always confirm with the motor plate.</p>
+    <form data-calc="motor">
+      <label>Motor size<input type="number" step="any" min="0" name="size" value="10" required></label>
+      <label>Unit
+        <select name="unit"><option value="hp" selected>HP</option><option value="kw">kW</option></select>
+      </label>
+      <label>Supply
+        <select name="phases"><option value="3" selected>Three-phase</option><option value="1">Single-phase</option></select>
+      </label>
+      <label>Voltage (V)<input type="number" step="any" min="0" name="voltage" value="400" required></label>
+      <label>Power factor (0–1)<input type="number" step="any" min="0" max="1" name="pf" value="0.85" required></label>
+      <label>Efficiency (0–1)<input type="number" step="any" min="0" max="1" name="efficiency" value="0.9" required></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">I = (HP × 746) ÷ (√3 × V × pf × efficiency) &nbsp;[three-phase]</p>
+  </section>
+
+  <section class="card" id="vdrop">
+    <h2>Voltage Drop</h2>
+    <p class="hint">Resistive drop only. Length is one-way, from supply to load.</p>
+    <form data-calc="vdrop">
+      <label>Load current (A)<input type="number" step="any" min="0" name="current" value="10" required></label>
+      <label>One-way length (m)<input type="number" step="any" min="0" name="length" value="50" required></label>
+      <label>Cable size (mm²)<input type="number" step="any" min="0" name="cable" value="2.5" required></label>
+      <label>Supply voltage (V)<input type="number" step="any" min="0" name="voltage" value="230" required></label>
+      <label>Supply
+        <select name="phases"><option value="1" selected>Single-phase</option><option value="3">Three-phase</option></select>
+      </label>
+      <label>Conductor
+        <select name="material"><option value="copper" selected>Copper</option><option value="aluminium">Aluminium</option></select>
+      </label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">Single: VD = 2 × I × L × ρ ÷ A &nbsp;·&nbsp; Three: VD = √3 × I × L × ρ ÷ A</p>
+  </section>
+
+  <section class="card" id="cable">
+    <h2>Cable Size by Voltage Drop</h2>
+    <p class="hint">Smallest standard size that keeps drop within your limit.</p>
+    <form data-calc="cable">
+      <label>Load current (A)<input type="number" step="any" min="0" name="current" value="10" required></label>
+      <label>One-way length (m)<input type="number" step="any" min="0" name="length" value="50" required></label>
+      <label>Allowed drop (%)<input type="number" step="any" min="0" name="allowed" value="3" required></label>
+      <label>Supply voltage (V)<input type="number" step="any" min="0" name="voltage" value="230" required></label>
+      <label>Supply
+        <select name="phases"><option value="1" selected>Single-phase</option><option value="3">Three-phase</option></select>
+      </label>
+      <label>Conductor
+        <select name="material"><option value="copper" selected>Copper</option><option value="aluminium">Aluminium</option></select>
+      </label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">Checks voltage drop only — see the warning with the result.</p>
+  </section>
+
+  <section class="card" id="pf">
+    <h2>Power Factor Correction</h2>
+    <p class="hint">Capacitor size to raise power factor from one value to another.</p>
+    <form data-calc="pf">
+      <label>Load (kW)<input type="number" step="any" min="0" name="kw" value="100" required></label>
+      <label>Existing pf (0–1)<input type="number" step="any" min="0" max="1" name="pfFrom" value="0.8" required></label>
+      <label>Target pf (0–1)<input type="number" step="any" min="0" max="1" name="pfTo" value="0.95" required></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">kVAr = kW × (tan(acos pf₁) − tan(acos pf₂))</p>
+  </section>
+
+  <section class="card" id="energy">
+    <h2>Energy / Units &amp; Cost</h2>
+    <p class="hint">Units (kWh) used, with an optional cost estimate.</p>
+    <form data-calc="energy">
+      <label>Load (kW)<input type="number" step="any" min="0" name="kw" value="2" required></label>
+      <label>Hours per day<input type="number" step="any" min="0" max="24" name="hours" value="5" required></label>
+      <label>Days<input type="number" step="any" min="0" name="days" value="30" required></label>
+      <label>Rate (Rs per kWh, optional)<input type="number" step="any" min="0" name="rate" placeholder="e.g. 50"></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">kWh = kW × hours/day × days</p>
+  </section>
+
+  <section class="card" id="stardelta">
+    <h2>Star-Delta Starting</h2>
+    <p class="hint">Star starting current is about one third of direct-on-line (DOL) current — and starting torque is also about one third.</p>
+    <form data-calc="stardelta">
+      <label>DOL starting current (A)<input type="number" step="any" min="0" name="dol" value="90" required></label>
+      <button type="submit">Calculate</button>
+      <div class="result" hidden></div>
+    </form>
+    <p class="formula">I(star) ≈ I(DOL) ÷ 3</p>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p><strong>Safety:</strong> VoltKit gives estimates for learning and first checks. Results are
+  not a substitute for the applicable wiring standard, manufacturer data, or a qualified
+  electrician. Cable ampacity, installation method, temperature, grouping and protective
+  devices must always be checked separately before installation work.</p>
+  <p>VoltKit is free and open source under the MIT License. It runs fully offline — open
+  <code>index.html</code> in any browser.</p>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

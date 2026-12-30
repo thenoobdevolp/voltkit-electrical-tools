@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (tests only — the app itself has no dependencies)
+node_modules/
+npm-debug.log*
+
+# Local config / secrets — never commit these
+.env
+*.local
+config.txt
