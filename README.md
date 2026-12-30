@@ -7,7 +7,7 @@ DAE / diploma students and a quick first check for working electricians.
 Built around 230 V / 400 V systems (Pakistan and similar), but the formulas
 are general and work anywhere.
 
-**Live demo:** _coming soon — the demo link will be added here once the site is hosted._
+**Live demo:** https://thenoobdevolp.github.io/voltkit-electrical-tools/
 
 ## Calculators
 
@@ -73,7 +73,7 @@ motor nameplate.
 
 ## Roadmap
 
-- [ ] Host a public live demo
+- [x] Host a public live demo (GitHub Pages)
 - [ ] Urdu language option
 - [ ] Transformer sizing calculator
 - [ ] Generator sizing calculator
