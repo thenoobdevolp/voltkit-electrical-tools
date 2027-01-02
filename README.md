@@ -91,3 +91,9 @@ the expected result (with your hand calculation) are especially helpful.
 ## License
 
 MIT — see [LICENSE](LICENSE). Copyright © 2026 Muhammad Faizan.
+
+
+---
+
+**Built by [Faiznova Technologies](https://faiznova.pages.dev)** — we build
+websites, apps & AI projects. VoltKit is a free tool by Faiznova Technologies.
